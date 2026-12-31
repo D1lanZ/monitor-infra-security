@@ -11,6 +11,7 @@ from pathlib import Path
 
 from install import NAME, SOURCE, tracked_files
 from package import build
+from package_review import build as build_review
 
 ROOT = SOURCE.parents[1]
 
@@ -53,6 +54,32 @@ def main():
     )
     with tempfile.TemporaryDirectory(prefix="skill verification ") as directory:
         base = Path(directory)
+        reviewer = base / "review.pyz"
+        build_review(reviewer)
+        sample = json.loads(run(base, "-I", reviewer, "--json", workdir=base))
+        local = json.loads(run(base, ROOT / "monitor.py", "preview", "--json"))
+        check(sample == local and sample["sample"], "Preview behavior differs between packages.")
+        check(sample["cases"][0]["session_match"] == "identity-only", "Sample lost a boundary.")
+        audit = ROOT / "examples" / "audit.json"
+        branch = json.loads(
+            run(base, "-I", reviewer, "github-audit", audit, "--json", code=2, workdir=base)
+        )
+        check(
+            [(item["priority"], item["evidence"][0]["row"]) for item in branch["cases"]]
+            == [("P2", 2), ("P4", 1)],
+            "The documented branch example changed.",
+        )
+        example = SOURCE / "assets" / "demo" / "cloud.json"
+        preview = json.loads(
+            run(base, "-I", reviewer, "aws-cloudtrail", example, "--json", code=2, workdir=base)
+        )
+        check(
+            not preview["sample"]
+            and not preview["external_actions"]
+            and not preview["coverage_verified"]
+            and preview["cases"][0]["evidence"][0]["outcome"] == "failed",
+            "Local file review changed the recorded outcome.",
+        )
         archive = base / (NAME + ".zip")
         build(archive)
         with zipfile.ZipFile(archive) as z:

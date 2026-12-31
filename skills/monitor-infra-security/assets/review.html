@@ -370,6 +370,46 @@ footer svg{width:15px;height:15px}
 @media(prefers-reduced-motion:reduce){.pick{transition:none}}
 
 
+/* Short practice questions appear only with the bundled, synthetic scenarios. */
+.practice{margin-bottom:18px;border:1px solid #b8dad0;background:#e7f5ef;border-radius:12px;
+ padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px 24px}
+.practice:focus-visible{outline:3px solid #128673;outline-offset:2px}
+.practice .prompt{flex:1 1 360px}
+.practice .step{color:#0e675d;font-size:11px;letter-spacing:.085em;font-weight:700;text-transform:uppercase;
+ display:flex;align-items:center;gap:10px;line-height:1.4}
+.beats{display:inline-flex;gap:3px}
+.beats i{width:15px;height:4px;background:#c1dcd1;border-radius:4px}
+.beats .now{background:#23816f}.beats .done{background:#096557}
+.practice h2{font-size:18px;letter-spacing:-.015em;line-height:1.35;margin-top:6px}
+.practice p{font-size:14px;margin-top:4px;color:#29484b;max-width:74ch;line-height:1.48}
+.practice-buttons{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-start}
+.practice .action{gap:8px;font-size:13.5px;min-height:42px;background:white;border-color:#accdc2;color:#0b4f48}
+.practice .action:hover{background:#f7fffc;border-color:var(--teal)}
+.practice .action.next{background:#08695d;color:white;border-color:var(--teal)}
+.practice .action.next:hover{background:#07594e}
+.practice .choice{font:600 12px/1 var(--mono);padding:4px 6px;border-radius:4px;background:#e8f2ef}
+.practice .textbtn{padding:8px 4px}
+#practice-toggle{min-height:34px;font-size:13px;color:var(--teal);display:flex;align-items:center;gap:6px;font-weight:600}
+#practice-toggle:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:970px){
+ .practice{flex-direction:column;align-items:stretch;gap:12px;padding:15px}
+ .practice .prompt{flex:auto}
+}
+@media(max-width:640px){
+ .practice{padding:14px;margin-bottom:14px}
+ .practice .action{font-size:13px;padding:8px 10px}
+ .practice .action[data-answer]{flex:1 1 auto}
+ .practice h2{font-size:17px}
+ .practice .choice{display:none}
+ #practice-toggle{font-size:12px;margin-left:auto}
+}
+@media(max-width:400px){
+ .practice-buttons .action{flex:1 1 auto}
+ .practice-buttons .textbtn{order:3;width:100%;text-align:center;padding:4px}
+ .practice .step{letter-spacing:.05em}
+ .practice .action.next{padding-inline:7px}
+}
+
 @media print{
  @page{size:auto;margin:16mm}
  body{font:10pt/1.4 var(--sans);background:white;color:#102d35}
@@ -388,7 +428,7 @@ footer svg{width:15px;height:15px}
 <button class="tool" id="print" aria-label="Print review"></button>
 </div></header>
 <main class="frame" id="main" tabindex="-1">
-<div class="intro"><div><h1 id="title">Incident review</h1><div class="meta" id="stamp"></div></div><div class="drill-controls"><label id="choose" hidden>Drill<select id="drill" aria-label="Choose a drill"><option value="incident">Access &amp; release</option><option value="drift">Deployment drift</option><option value="recovery">Recovery check</option><option value="session">Session compromise</option><option value="treasury">Treasury controls</option></select></label><div id="health"></div></div></div>
+<div class="intro"><div><h1 id="title">Incident review</h1><div class="meta" id="stamp"></div></div><div class="drill-controls"><label id="choose" hidden>Drill<select id="drill" aria-label="Choose a drill"><option value="incident">Access &amp; release</option><option value="drift">Deployment drift</option><option value="recovery">Recovery check</option><option value="session">Session compromise</option><option value="treasury">Treasury controls</option></select></label><div id="health"></div><button hidden id="practice-toggle" aria-controls="practice"></button></div></div>
 <noscript>This snapshot uses local JavaScript. Open the Markdown or JSON report if scripting is disabled.</noscript>
 <div id="warning"></div>
 <div id="content"></div>
@@ -463,6 +503,89 @@ const priorities={P1:'Critical',P2:'High',P3:'Review',P4:'Informational'};
 const instructions=[['verify_now','Check now'],['proposed_containment','Proposed containment'],['durable_fix','Longer-term fix'],['validation_and_rollback','Verify and recover']];
 const detailViews={response:'Response',evidence:'Evidence',priority:'Scoring'};
 let view='review',selection=items[0],tab='response',query='',level='all',limit=40;
+const prompts={
+ incident:{
+  ask:'An unusual transfer followed a risky sign-in by 5m 57s. Same session?',
+  options:['Yes, confirmed','Still unverified'],correct:1,category:'identity_sequence',
+  answer:'Only the identity matches.',
+  reason:'Two sources name the same identity. Neither links the events to one session. Check the sign-in, transfer destination and completion with the service owner.'
+ },
+ drift:{
+  ask:'Checkout is running an unexpected image. What should you compare?',
+  options:['Signed release digest','Most recent tag'],correct:0,category:'deployment_drift',
+  answer:'Compare the actual image digest with the approved release.',
+  reason:'The checkout digest differs. Check for a planned rollback or canary. The missing workload is a separate gap in visibility.'
+ },
+ recovery:{
+  ask:'Three alerts have receipts. Can you close the cases?',
+  options:['Yes, delivery proves recovery','Verify recovery first'],correct:1,category:'deployment_drift',
+  answer:'Receipt and recovery are different checks.',
+  reason:'The workloads match now. Verify the change history, review the sign-in and account for the unobserved interval before closing the cases.'
+ },
+ session:{
+  ask:'Which request could qualify for an approved hold?',
+  options:['Only the matching session','Every session for the user'],correct:0,category:'identity_sequence',
+  answer:'Only the matching session could qualify.',
+  reason:'The sources share a session alias. A hold also needs prior approval, fresh evidence, an accepted P1 alert and an integrated application. This drill restricts no access.'
+ },
+ treasury:{
+  ask:'One identity submitted and approved a payment. Did money move?',
+  options:['Approval proves settlement','Check settlement separately'],correct:1,category:'self_approval',
+  answer:'Settlement is still unverified.',
+  reason:'The approval history shows a control failure. Verify the changed beneficiary independently and compare settlement records. The blocked export is another event.'
+ }
+};
+const practiceOrder=Object.keys(prompts).filter(key=>Object.hasOwnProperty.call(drills,key));
+const answered=new Map();
+let practiceOn=true;
+function practice(focus=false){
+ const key=r.scenario, item=prompts[key], wrap=$('practice'), toggle=$('practice-toggle');
+ toggle.hidden=!switchable||view!=='review'||!item;
+ if(!wrap||toggle.hidden)return;
+ $('warning').hidden=practiceOn&&!h.reasons.length&&['treasury','session','recovery'].includes(key);
+ toggle.textContent=practiceOn?'Hide questions':'Show questions';
+ toggle.setAttribute('aria-expanded',String(practiceOn));
+ wrap.hidden=!practiceOn;
+ if(!practiceOn)return;
+ const index=practiceOrder.indexOf(key), choice=answered.get(key), done=choice!==undefined;
+ const next=practiceOrder.slice(index+1).concat(practiceOrder.slice(0,index)).find(name=>!answered.has(name));
+ const label=done?(choice===item.correct?'Correct':'Review the evidence'):'Your call';
+ const progress=practiceOrder.map(name=>'<i class="'+(answered.has(name)?'done':name===key?'now':'')+'"></i>').join('');
+ const actions=done?
+  '<button class="textbtn" data-retry>Try again</button><button class="action" data-proof>See evidence</button>'+
+  (next?'<button class="action next" data-advance="'+next+'">Next drill'+icon('arrow')+'</button>':
+   '<button class="action next" data-view="setup">Plan my setup'+icon('arrow')+'</button>'):
+  item.options.map((answer,i)=>'<button class="action" data-answer="'+i+'"><span class="choice" aria-hidden="true">'+(i?'B':'A')+'</span>'+esc(answer)+'</button>').join('');
+ wrap.innerHTML='<div class="prompt"><div class="step"><span class="beats" aria-hidden="true">'+progress+'</span>'+
+  label+' · '+(index+1)+' of '+practiceOrder.length+'</div><h2 id="practice-title">'+esc(done?item.answer:item.ask)+'</h2>'+
+  (done?'<p>'+esc(item.reason)+'</p>':'')+'</div><div class="practice-buttons">'+actions+'</div>';
+ if(focus){
+  wrap.focus({preventScroll:true});wrap.scrollIntoView({block:'nearest'});
+  $('announcement').textContent=done?item.answer+' '+item.reason:item.ask;
+ }
+}
+function practiceAction(button){
+ if(!switchable||view!=='review')return;
+ const d=button.dataset,key=r.scenario;
+ if(button.id==='practice-toggle'){
+  practiceOn=!practiceOn;practice(practiceOn);
+ }else if(d.answer!==undefined){
+  answered.set(key,Number(d.answer));practice(true);
+ }else if(d.retry!==undefined){
+  answered.delete(key);practice(true);
+ }else if(practiceOrder.includes(d.advance)){
+  load(drills[d.advance]);go('review');practice(true);
+  window.scrollTo(0,0);
+ }else if(d.proof!==undefined){
+  const c=roots.find(x=>x.category===prompts[key].category);
+  if(!c)return;
+  level='all';query='';limit=40;selection=c;tab='evidence';
+  review();
+  $('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'});
+  $('announcement').textContent='Evidence · '+c.title;
+ }
+}
+
 function notice(){
  const stale=!r.demo&&Date.now()>Date.parse(h.heartbeat_due_by);
  const issues=h.reasons.map(human);
@@ -472,6 +595,8 @@ function notice(){
 }
 function go(name,reset=true){
  view=name;
+ $('practice-toggle').hidden=true;
+ $('warning').hidden=false;
  if(reset){level='all';query='';limit=40;tab='response';selection=items[0]}
  $('nav').innerHTML=Object.entries(views).map(([key,label])=>`<button class="navlink" data-view="${key}" ${view===key?'aria-current="page"':''}>${label}${key==='delivery'&&r.pending.length?'<span class="navnum">'+r.pending.length+'</span>':''}</button>`).join('');
  $('title').textContent=titles[name];
@@ -518,8 +643,8 @@ function review(){
  const metrics=metric('review','Open cases',roots.length,r.linked_signals?plural(r.linked_signals,'linked signal')+' grouped':'Independent reviews','','open')+
  metric('review','Critical cases',critical,critical?'P1 · Review first':'No open P1',critical?'urgent':'','P1')+
  metric('coverage','Sources checked',coverageOK+' / '+r.coverage.length,partial?'Coverage incomplete':'Configured windows',partial?'waiting':'good')+
- metric('delivery','Pending alerts',r.pending.length,h.overdue?h.overdue+' overdue':'Awaiting receipt',r.pending.length?'waiting':'');
- $('content').innerHTML=`<div class="metrics surface">${metrics}</div>
+ metric('delivery','Pending alerts',r.pending.length,h.overdue?h.overdue+' overdue':r.pending.length?'Awaiting receipt':'None pending',r.pending.length?'waiting':'');
+ $('content').innerHTML=`${switchable?'<section hidden id="practice" class="practice" tabindex="-1" aria-labelledby="practice-title"></section>':''}<div class="metrics surface">${metrics}</div>
  <div class="workspace">
  <section class="queue surface" id="queue" aria-label="Review queue">
  <div class="queue-head"><div class="h"><h3>Review queue</h3><small id="number"></small></div>
@@ -527,6 +652,7 @@ function review(){
  <select id="level" aria-label="Filter by priority"><option value="all">All levels</option><option value="open">Open cases</option>${Object.entries(priorities).map(([p,v])=>`<option value="${p}">${p} · ${v}</option>`).join('')}</select></div></div>
  <div id="list"></div></section>
  <article class="surface detail" id="detail" tabindex="-1" aria-label="Selected case"></article></div>`;
+ practice();
  $('query').value=query;$('level').value=level;
  $('query').oninput=e=>{query=e.target.value;limit=40;showList()};
  $('level').onchange=e=>{level=e.target.value;limit=40;showList()};
@@ -584,7 +710,8 @@ function evidence(c){
  const rows=c.proofs.map(e=>`<li><i class="dot"></i>${short(e.time)}<div><strong>${esc(e.operation||label(e))}</strong> · ${esc(cap(human(e.outcome)))}<small>${esc(e.source)} · ${esc(day(e.time))} UTC</small><code>${esc(e.ref)}</code></div></li>`).join('');
  const linked=children.map(a=>`<div class="linked">${badge(a.priority)}<div><strong>${esc(a.title)}</strong><p>${esc(a.asset)} · ${esc(a.context.owner)} · ${a.score}/100</p><code>${esc(a.id)}</code><details><summary>View response</summary><p>${esc(a.advice.verify_now)}</p><p>${esc(a.advice.proposed_containment)}</p></details></div></div>`).join('');
  const refs=[['First seen',when(c.first)],['Last seen',when(c.last)],['Matches',c.count],['Outcome',human(c.outcome)],['Subject',c.subject],['Session comparison',c.session_match?cap(human(c.session_match)):null],['Advisory',c.cve],['Approval',c.ticket],['Identities',c.distinct_identities],['Review',c.review?.review]].filter(v=>v[1]);
- return `<h3>Supporting evidence</h3>${facts(refs)}
+ const back=switchable&&answered.has(r.scenario)?'<button class="textbtn" id="return-to-drill">Back to drill</button>':'';
+ return `<div class="h"><h3>Supporting evidence</h3>${back}</div>${facts(refs)}
  ${rows?'<ol class="steps">'+rows+'</ol><p class="note">Up to eight event references. Check originals in the source system.</p>':'<p class="note">This is a monitoring condition. Check the coverage report for source details.</p>'}
  ${linked?'<div class="evidence"><h3>Related signals</h3>'+linked+'</div>':''}`;
 }
@@ -925,6 +1052,8 @@ document.addEventListener('click',event=>{
  const b=event.target.closest('button');
  if(!b)return;
  const d=b.dataset;
+ if(b.id==='practice-toggle'||b.closest('#practice'))practiceAction(b);
+ if(b.id==='return-to-drill'){practiceOn=true;practice(true);return}
  if(d.view){
   go(d.view);
   if(d.filter){level=d.filter;$('level').value=level;showList();$('level').focus({preventScroll:true})}

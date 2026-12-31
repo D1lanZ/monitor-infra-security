@@ -11,7 +11,7 @@ from pathlib import Path
 from signals import APPLICATION_RULES
 
 VERSION = 1
-RELEASE = "3.0.0"
+RELEASE = "3.1.0"
 DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
 DAY = 86400
 HISTORY = 7 * DAY

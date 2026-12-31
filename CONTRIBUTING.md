@@ -11,6 +11,8 @@ python3 -B examples/try_watch.py
 python3 -B tools/check.py
 ```
 
+Keep [the sample walkthrough](examples/README.md) runnable from a fresh checkout. The one-file reviewer shares its normalization and scoring code with the installed skill. `tools/package_review.py` intentionally includes only the review modules and license. Keep collectors, credentials, network operations and writable state out of this package.
+
 `skills/monitor-infra-security/` is the only skill source. The root launcher delegates to it. Keep generated reports, workspaces and archives outside the tracked source. The allowlist in `tools/skill-files.txt` names every portable file. Update it manually when adding or removing a reviewed file. The installer and packager refuse unexpected files.
 
 ## Changes to detection or delivery

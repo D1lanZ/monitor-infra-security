@@ -10,7 +10,7 @@ body:
     id: environment
     attributes:
       label: Skill version, Python version and operating system
-      placeholder: v3.0.0, Python 3.13, macOS
+      placeholder: v3.1.0, Python 3.13, macOS
     validations:
       required: true
   - type: textarea

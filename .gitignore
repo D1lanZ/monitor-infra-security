@@ -16,6 +16,7 @@ venv/
 *.sqlite*
 *.db*
 *.zip
+*.pyz
 /exports/
 /state/
 /private/

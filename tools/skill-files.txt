@@ -51,6 +51,7 @@ scripts/ledger.py
 scripts/monitor.py
 scripts/operations.py
 scripts/policy.py
+scripts/preview.py
 scripts/privatefile.py
 scripts/report.py
 scripts/response.py
@@ -65,6 +66,7 @@ scripts/test_frontline.py
 scripts/test_github_audit.py
 scripts/test_intelligence.py
 scripts/test_monitor.py
+scripts/test_preview.py
 scripts/test_session_guard.py
 scripts/test_setup.py
 scripts/triage.py

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="166" viewBox="0 0 760 166" role="img" aria-labelledby="title description">
+  <title id="title">Two events for one identity</title>
+  <desc id="description">Synthetic example. A risky sign-in at 11:48:15 UTC was followed by an unusual transfer five minutes and 57 seconds later. The session is unverified.</desc>
+  <rect width="760" height="166" rx="14" fill="#0b3038"/>
+  <g fill="#8bdfbe" transform="translate(32 19) skewX(-15)">
+    <path d="M0 10h5v12H0zm8-10h5v22H8zm8 5h5v17h-5z"/>
+  </g>
+  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <g fill="#b0e5d4" font-size="15" font-weight="600" letter-spacing="1.5">
+      <text x="64" y="36">ONE IDENTITY</text>
+      <text x="732" y="36" text-anchor="end">SAMPLE · UTC</text>
+    </g>
+    <path d="M28 55H732" stroke="#30575d"/>
+    <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="22" fill="#a9e5cf">
+      <text x="28" y="91">11:48:15</text>
+      <text x="732" y="91" text-anchor="end">11:54:12</text>
+    </g>
+    <g font-size="30" font-weight="600" fill="#ffffff" letter-spacing="-.8">
+      <text x="27" y="134">Risky sign-in</text>
+      <text x="732" y="134" text-anchor="end">Unusual transfer</text>
+    </g>
+    <g stroke="#8bdfbe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M253 115H470m-8-8 8 8-8 8"/>
+      <circle cx="249" cy="115" r="4" fill="#8bdfbe"/>
+    </g>
+    <text x="360" y="98" fill="#cbebe3" font-size="19" font-weight="500" text-anchor="middle">5 min 57 sec</text>
+  </g>
+</svg>

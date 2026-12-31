@@ -33,7 +33,23 @@ Open the generated HTML in a browser. The page has no remote resources. **Review
 | `drift` | A mismatched workload, missing inventory and sign-in activity across accounts. Exit 2 is intentional. |
 | `recovery` | A second simulated window five minutes later. Three simulated receipts. The baseline is restored and cases still require verification. |
 
-Select a drill in the page or use `demo --scenario drift --format json`. All dummy ledgers are discarded. Identifiers change between simulations.
+Select a drill in the page or use `demo --scenario drift --format json`. In a multi-drill review, choose an answer and follow **See evidence** to the relevant case. Use **Hide questions** for independent review. All dummy ledgers are discarded. Identifiers change between simulations.
+
+## Review one file
+
+For a quick synthetic example, run `python3 -B scripts/monitor.py preview`. To read a single authorized file, choose a [source kind](sources.md) with `preview --help`. Example commands assume the skill directory and an approved file path.
+
+```sh
+python3 -B scripts/monitor.py preview --help
+python3 -B scripts/monitor.py preview aws-cloudtrail assets/demo/cloud.json
+python3 -B scripts/monitor.py preview github-audit "$AUDIT_FILE" --json
+```
+
+The included cloud example reports a failed permission change and returns 2. Use one regular UTF-8 JSON, JSONL or NDJSON file from a single source and identity realm. The limit is 8 MiB and 2,000 records. Separate organizations, tenants and clusters first. The reviewer rejects visible scope conflicts but cannot prove the provenance of unlabeled records.
+
+Preview runs in memory with no provider commands, ledger, credentials, delivery or hold decisions. Text shows up to three cases and their original record positions. JSON includes all cases with up to eight evidence references per case. Exit 2 indicates cases or input gaps. Exit 3 rejects the input or reports failure. Exit 0 covers the sample or a file with no identified case or gap. A quiet result does not verify coverage. Protect terminal output and apply the ordinary [triage checks](triage.md).
+
+This path uses default thresholds and unknown asset context. It cannot check deployment baselines, correlate across files, confirm earlier alerts or establish a complete time window. Use a configured review for those tasks.
 
 ## Manual alternative for an advanced scope
 

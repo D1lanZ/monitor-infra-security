@@ -42,6 +42,14 @@ def render(report, scenarios=None, start_setup=False):
           <pre>python3 -B scripts/monitor.py setup</pre>
           <p>Review the plan and save it to run a local practice incident. Verify real inputs, alert delivery and the schedule separately.</p></section></noscript>""",
         )
+    elif report.get("demo") and report.get("scenario") == "incident" and scenarios:
+        raw = raw.replace(
+            "<noscript>This snapshot uses local JavaScript. Open the Markdown or JSON report if scripting is disabled.</noscript>",
+            """<noscript><section class="surface inside reading"><h2>Try a decision</h2>
+            <p>In this synthetic example, a risky sign-in at 11:48:15 UTC and a transfer at 11:54:12 UTC share an identity. Do they prove the same session was involved?</p>
+            <details><summary>Reveal the answer</summary><p>The session is unverified. Confirm the sign-in independently and check where the transfer went and whether it completed.</p></details>
+            <p>Open the downloaded HTML file in a browser with local JavaScript enabled to try all five drills. The demo needs no credentials or network access.</p></section></noscript>""",
+        )
     # Hash the one fixed executable script. The JSON block never contains literal HTML delimiters.
     js = raw.split('<script id="app">', 1)[1].split("</script>", 1)[0]
     digest = base64.b64encode(hashlib.sha256(js.encode("utf-8")).digest()).decode("ascii")

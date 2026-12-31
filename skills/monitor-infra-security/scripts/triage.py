@@ -254,6 +254,7 @@ class Policy:
                         "role_change": "Attempt to change permissions failed",
                         "risky_signin": "Risky sign-in did not succeed",
                         "root_activity": "Root action did not succeed",
+                        "policy_denial": "A policy blocked the operation",
                     }.get(category, "Unsuccessful attempt involving " + category.replace("_", " "))
                 elif e["outcome"] == "unknown":
                     title = "Outcome unverified for " + category.replace("_", " ")

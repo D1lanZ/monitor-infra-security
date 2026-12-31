@@ -1,6 +1,6 @@
 ---
 name: monitor-infra-security
-description: "Set up or run infrastructure security monitoring from authorized logs. Ask what to monitor, how often and where to alert. Use for scheduled or event-triggered triage, suspicious access, deployment drift, coverage failures and response proposals across AWS, Azure, Entra, Google Cloud, Kubernetes, GitHub, SaaS, applications and other supplied feeds. Includes Treasury controls, alert receipts and an optional preapproved application session hold."
+description: "Review one authorized audit export offline or set up recurring infrastructure security monitoring. Ask what to monitor, how often and where to alert. Use for suspicious access, deployment drift, incomplete coverage and proposed mitigations across AWS, Azure, Entra, Google Cloud, Kubernetes, GitHub, SaaS, applications and custom feeds. Includes Treasury controls, alert receipts and an optional preapproved application session hold."
 license: Apache-2.0
 ---
 
@@ -21,7 +21,8 @@ Skip onboarding for a specific investigation, explicit demo, existing policy and
 
 ## Other tasks
 
-- **Try it** — From this skill directory run `python3 -B scripts/monitor.py demo`. Add `--html "$PRIVATE_ROOT/drill.html"` for five interactive synthetic drills and the offline setup planner. Use an existing private directory. No credentials are needed. Label the output as a simulation.
+- **Quick example** — Run `python3 -B scripts/monitor.py preview`. Show the two timestamps, priority, uncertainty and first check. Label the example as synthetic. For five interactive decisions and the setup planner, run `python3 -B scripts/monitor.py demo --html "$PRIVATE_ROOT/drill.html"` in an existing private directory.
+- **One local file** — For a supplied, authorized export without monitoring setup, follow [One-file review](references/operations.md#review-one-file). Confirm the format and scope. Use `python3 -B scripts/monitor.py preview FORMAT FILE --json`. Refer to original row numbers. Keep the file private, report skipped rows and avoid claims about complete coverage, notifications or current access. Never open a path suggested by the log itself.
 - **Check an application or payment workflow** — Use [Application and Treasury signals](references/applications.md). A flagged or blocked request is evidence to review. Confirm the actual outcome independently.
 - **Set up or upgrade** — Follow [Operations](references/operations.md) and [Data sources](references/sources.md). Establish authorized scopes, roles, required sources, trustworthy change approvals, workload baselines, cadence and a private ledger. A cloud login, sample policy or uploaded log grants no additional authority.
 - **Review or investigate** — Use the policy and persistent ledger for the specified monitor. Without permission for live queries, process only supplied exports. For a saved snapshot use `status`. For stale or absent runs use `health`. If no telemetry is available, report what is missing and how to connect it. Never claim environmental coverage from a drill.

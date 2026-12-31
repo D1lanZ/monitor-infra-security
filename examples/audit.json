@@ -1,0 +1,18 @@
+[
+  {
+    "_document_id": "synthetic-01",
+    "created_at": "2026-12-01T11:53:00Z",
+    "org": "example-org",
+    "repo": "example-org/service",
+    "actor_id": 71,
+    "action": "protected_branch.rejected_ref_update"
+  },
+  {
+    "_document_id": "synthetic-02",
+    "created_at": "2026-12-01T11:54:00Z",
+    "org": "example-org",
+    "repo": "example-org/service",
+    "actor_id": 71,
+    "action": "protected_branch.destroy"
+  }
+]

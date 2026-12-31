@@ -24,6 +24,10 @@ Operator policy + approved exports / scoped reads
                        app checks each protected request
 ```
 
+## One-file review
+
+The [standalone package](../tools/package_review.py) runs the same [preview](../skills/monitor-infra-security/scripts/preview.py) as the full CLI. It reads one selected file or two sample records, uses the existing adapters, scoring rules and response guidance, and prints evidence positions. An ephemeral key lets it group events within that run. It contains no provider client, alert receiver, application gate or ledger. The operator must supply a single coherent scope.
+
 ## Decision boundaries
 
 | Component | Responsibility | Failure behavior |

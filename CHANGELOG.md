@@ -1,5 +1,12 @@
 # Release notes
 
+## [3.1.0](https://github.com/D1lanZ/monitor-infra-security/releases/tag/v3.1.0) · 2026-12-31
+
+- Added [a one-file reviewer](docs/start.md#review-an-export) for 12 export formats. `python3 -I review.pyz` runs a two-event sample. The source and full skill expose the same logic through `preview`.
+- Added one decision to each of five interactive drills. Inspect the matching case, retry or hide the questions. Live snapshots never display practice controls.
+- Added a [GitHub branch example](examples/README.md), a compact introduction and a guide for choosing the right download. Clarified policy denials and pending receipt labels.
+- Existing workspaces, scoring thresholds, delivery settings and session approvals are unchanged. Preview never consumes a monitoring window or starts a workflow.
+
 ## [3.0.0](https://github.com/D1lanZ/monitor-infra-security/releases/tag/v3.0.0) · 2026-12-31
 
 First public release. The earlier entries document the local versions that preceded publication.

@@ -48,7 +48,7 @@ def cli():
             "setup",
             "Start or resume guided setup. With no terminal, show the questions or saved progress.",
         ),
-        ("guard", "Manage optional, single-use application session holds"),
+        ("preview", "Review one export locally, or try a two-event sample. No setup or network."),
         ("demo", "Run a synthetic, in-memory drill without credentials"),
         ("init", "Create a private export workspace without overwriting existing files"),
         ("doctor", "Check local feed records, inventory and CLI availability without cloud access"),
@@ -79,6 +79,7 @@ def cli():
         ("pending", "List queued alerts lacking a delivery receipt"),
         ("ack", "Record a verified host receipt for one alert"),
         ("resolve", "Record an operator-reviewed case resolution"),
+        ("guard", "Manage optional, single-use application session holds"),
         ("reference", "Hash a provider event ID read from stdin for local lookup"),
     ):
         p = sub.add_parser(name, help=helptext, description=helptext, allow_abbrev=False)
@@ -90,6 +91,10 @@ def cli():
             from wizard import options
 
             options(p)
+        if name == "preview":
+            from preview import options as preview_options
+
+            preview_options(p)
         if name == "refresh-kev":
             p.add_argument(
                 "--cache",
@@ -145,7 +150,7 @@ def cli():
             )
         if name in ("check", "doctor", "run", "watch"):
             p.add_argument("--config", required=True, type=Path)
-        if name not in ("setup", "check", "doctor", "init", "demo", "refresh-kev"):
+        if name not in ("setup", "check", "doctor", "init", "demo", "preview", "refresh-kev"):
             p.add_argument("--state-dir", type=Path, required=True)
         if name in ("demo", "run", "status", "watch"):
             p.add_argument(
@@ -187,6 +192,11 @@ def cli():
 def dispatch(args):
     name = args.action
     now = int(time.time())
+    if name == "preview":
+        from preview import entry
+
+        result, code = entry(args)
+        return (result + "\n" if isinstance(result, str) else result), code
     if name == "setup":
         from wizard import entry
 
