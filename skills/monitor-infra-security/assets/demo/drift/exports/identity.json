@@ -1,0 +1,67 @@
+{
+  "source": "identity",
+  "from": "2026-12-01T11:00:00Z",
+  "through": "2026-12-01T11:59:30Z",
+  "complete": true,
+  "records": [
+    {
+      "id": "example-1",
+      "time": "2026-12-01T11:51:51Z",
+      "actor": "account-1",
+      "resource": "store/admin",
+      "category": "signin",
+      "outcome": "failed",
+      "auth_reason": "credential",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "example-2",
+      "time": "2026-12-01T11:52:51Z",
+      "actor": "account-2",
+      "resource": "store/admin",
+      "category": "signin",
+      "outcome": "failed",
+      "auth_reason": "credential",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "example-3",
+      "time": "2026-12-01T11:53:51Z",
+      "actor": "account-3",
+      "resource": "store/admin",
+      "category": "signin",
+      "outcome": "failed",
+      "auth_reason": "credential",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "example-4",
+      "time": "2026-12-01T11:54:51Z",
+      "actor": "account-4",
+      "resource": "store/admin",
+      "category": "signin",
+      "outcome": "failed",
+      "auth_reason": "credential",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "example-5",
+      "time": "2026-12-01T11:55:51Z",
+      "actor": "account-5",
+      "resource": "store/admin",
+      "category": "signin",
+      "outcome": "failed",
+      "auth_reason": "credential",
+      "ip": "192.0.2.15"
+    },
+    {
+      "id": "example-ok",
+      "time": "2026-12-01T11:57:30Z",
+      "actor": "account-2",
+      "resource": "store/admin",
+      "category": "signin",
+      "outcome": "success",
+      "ip": "192.0.2.15"
+    }
+  ]
+}

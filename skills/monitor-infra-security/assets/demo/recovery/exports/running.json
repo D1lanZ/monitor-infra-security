@@ -1,0 +1,30 @@
+{
+  "source": "running",
+  "from": "2026-12-01T12:04:30Z",
+  "through": "2026-12-01T12:04:30Z",
+  "complete": true,
+  "records": [
+    {
+      "resource": "store/api",
+      "time": "2026-12-01T12:04:30Z",
+      "digests": [
+        "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ]
+    },
+    {
+      "resource": "store/worker",
+      "time": "2026-12-01T12:04:30Z",
+      "digests": [
+        "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "resource": "store/cache",
+      "time": "2026-12-01T12:04:30Z",
+      "digests": [
+        "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+name: Report a bug
+description: Show an unexpected result with a small synthetic example.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. [Report vulnerabilities privately](https://github.com/D1lanZ/monitor-infra-security/security/advisories/new).
+        Use fictional data only. Exclude logs, reports, screenshots of real systems, account identifiers, credentials, personal information and private configurations.
+  - type: input
+    id: environment
+    attributes:
+      label: Skill version, Python version and operating system
+      placeholder: v3.0.0, Python 3.13, macOS
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it offline?
+      description: Start from a shipped drill or describe a minimal synthetic input.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Describe the difference and any effect on a monitoring decision.
+    validations:
+      required: true

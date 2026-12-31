@@ -1,0 +1,29 @@
+{
+  "source": "application-audit",
+  "from": "2026-12-01T10:55:00Z",
+  "through": "2026-12-01T12:00:00Z",
+  "complete": true,
+  "records": [
+    {
+      "id": "data-811",
+      "time": "2026-12-01T11:59:45Z",
+      "category": "data_exfiltration",
+      "actor": "subject-42",
+      "resource": "customer-console",
+      "outcome": "success",
+      "confidence": "high",
+      "severity": "critical",
+      "session_ref": "sess-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "access-812",
+      "time": "2026-12-01T11:59:50Z",
+      "category": "signin",
+      "actor": "subject-42",
+      "resource": "customer-console",
+      "outcome": "success",
+      "confidence": "high",
+      "session_ref": "sess-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

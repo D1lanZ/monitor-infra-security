@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monitor Infrastructure Security"
+  short_description: "Set up monitoring, test alerts and review incidents"
+  default_prompt: "Use $monitor-infra-security to start or resume guided setup. Ask only for missing choices and walk me through the tests."

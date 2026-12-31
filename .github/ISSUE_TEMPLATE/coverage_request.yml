@@ -1,0 +1,27 @@
+name: Suggest an integration or detection
+description: Describe the decision an operator needs to make and how to test it.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use fictional examples and public documentation only. Do not post real events or identifiers.
+        For vulnerabilities, use the [private reporting form](https://github.com/D1lanZ/monitor-infra-security/security/advisories/new).
+  - type: textarea
+    id: decision
+    attributes:
+      label: What should a responder learn?
+      description: Identify the platform, signal and action the evidence would support.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What evidence is available?
+      description: Link to public vendor documentation or list fictional fields and outcomes.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: What should raise an alert and what should stay quiet?
+      description: Describe one concerning case and a similar legitimate case.
+    validations:
+      required: true

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "monitor": "simulation",
+  "alert_mode": "proactive",
+  "interval_minutes": 5,
+  "scopes": {
+    "finance": {
+      "environment": "prod",
+      "owner": "security-ops",
+      "criticality": "high",
+      "required_sources": [
+        "change-register",
+        "payment-log",
+        "report-audit"
+      ],
+      "assets": {
+        "supplier-directory": {
+          "alias": "beneficiaries",
+          "owner": "supplier-controls",
+          "criticality": "critical",
+          "sensitive": true
+        },
+        "payment-engine": {
+          "alias": "settlements",
+          "owner": "payment-ops",
+          "criticality": "critical",
+          "sensitive": true
+        },
+        "reporting": {
+          "alias": "budget-reports",
+          "owner": "data-governance",
+          "criticality": "critical",
+          "sensitive": true
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "change-register",
+      "kind": "normalized",
+      "input": "file",
+      "scope": "finance",
+      "realm": "finance-workforce",
+      "path": "change-register.json"
+    },
+    {
+      "id": "payment-log",
+      "kind": "normalized",
+      "input": "file",
+      "scope": "finance",
+      "realm": "finance-workforce",
+      "path": "payment-log.json"
+    },
+    {
+      "id": "report-audit",
+      "kind": "normalized",
+      "input": "file",
+      "scope": "finance",
+      "realm": "finance-workforce",
+      "path": "report-audit.json"
+    }
+  ]
+}

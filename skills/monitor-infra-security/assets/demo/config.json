@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "monitor": "simulation",
+  "scopes": {
+    "commerce": {
+      "environment": "prod",
+      "owner": "platform-ops",
+      "criticality": "high",
+      "assets": {
+        "payments-store": {"alias": "payments", "criticality": "critical", "sensitive": true, "owner": "data-protection"},
+        "web-service": {"alias": "checkout", "exposure": "internet", "owner": "release-ops"},
+        "auth-app": {"alias": "admin-console", "owner": "identity-ops"}
+      }
+    },
+    "sandbox": {"environment": "dev", "owner": "engineering", "criticality": "standard"}
+  },
+  "sources": [
+    {"id": "identity", "kind": "entra-signins", "input": "file", "path": "identity.json", "scope": "commerce", "realm": "workforce"},
+    {"id": "data-watch", "kind": "normalized", "input": "file", "path": "data.json", "scope": "commerce", "realm": "workforce"},
+    {"id": "release", "kind": "normalized", "input": "file", "path": "release.json", "scope": "commerce"},
+    {"id": "cloud", "kind": "aws-cloudtrail", "input": "file", "path": "cloud.json", "scope": "sandbox"}
+  ],
+  "changes": [
+    {
+      "ticket": "CHG-1042", "category": "deployment", "source": "release", "scope": "commerce",
+      "actor": "build-service", "resource": "web-service",
+      "start": "2026-12-01T11:20:00Z", "end": "2026-12-01T11:40:00Z",
+      "artifact": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

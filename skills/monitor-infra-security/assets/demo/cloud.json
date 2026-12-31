@@ -1,0 +1,6 @@
+{
+  "source":"cloud","from":"2026-12-01T11:00:00Z","through":"2026-12-01T11:59:10Z","complete":true,
+  "records":[
+    {"eventID":"sample-aws-1","eventTime":"2026-12-01T11:42:21Z","eventName":"AttachRolePolicy","userIdentity":{"type":"AssumedRole","principalId":"role-dev-1"},"requestParameters":{"roleName":"test-service"},"errorCode":"AccessDenied"}
+  ]
+}

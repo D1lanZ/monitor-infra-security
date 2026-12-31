@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Monitor policy and source selectors",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "monitor": {
+      "$ref": "#/$defs/alias"
+    },
+    "initial_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10080,
+      "default": 60
+    },
+    "overlap_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440,
+      "default": 30
+    },
+    "max_catchup_minutes": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 10080,
+      "default": 1440
+    },
+    "stale_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440,
+      "default": 15
+    },
+    "remind_minutes": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 1440,
+      "default": 60
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 20000,
+      "default": 2000
+    },
+    "interval_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440,
+      "default": 5
+    },
+    "delivery_sla_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440,
+      "default": 10
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "failed_signins": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 40,
+          "default": 5
+        },
+        "incomplete_mfa": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 40,
+          "default": 5
+        },
+        "distinct_identities": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 40,
+          "default": 5
+        },
+        "failure_window_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 10
+        },
+        "sequence_minutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120,
+          "default": 30
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "scopes": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/alias"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/scope"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/change"
+      },
+      "minItems": 0
+    },
+    "kev": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "checked_at": {
+          "$ref": "#/$defs/time"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "alert_mode": {
+      "enum": [
+        "standard",
+        "proactive"
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "monitor",
+    "scopes",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,62}$"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "time": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d[Tt ]\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?(?:[Zz]|[+-]\\d\\d:\\d\\d)$"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 4102444800
+        }
+      ]
+    },
+    "source": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/alias"
+            },
+            "scope": {
+              "$ref": "#/$defs/alias"
+            },
+            "realm": {
+              "$ref": "#/$defs/alias"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 20000,
+              "default": 2000
+            },
+            "stale_minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440,
+              "default": 15
+            },
+            "input": {
+              "const": "file"
+            },
+            "kind": {
+              "enum": [
+                "aws-asff",
+                "aws-cloudtrail",
+                "aws-guardduty",
+                "azure-activity",
+                "azure-defender",
+                "deployment-inventory",
+                "entra-audit",
+                "entra-signins",
+                "entra-workloads",
+                "gcp-audit",
+                "github-audit",
+                "k8s-audit",
+                "normalized"
+              ]
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "organization": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$"
+            }
+          },
+          "required": [
+            "id",
+            "scope",
+            "input",
+            "kind",
+            "path"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "organization"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "kind": {
+                    "const": "github-audit"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/alias"
+            },
+            "scope": {
+              "$ref": "#/$defs/alias"
+            },
+            "realm": {
+              "$ref": "#/$defs/alias"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 20000,
+              "default": 2000
+            },
+            "stale_minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440,
+              "default": 15
+            },
+            "input": {
+              "const": "cli"
+            },
+            "kind": {
+              "enum": [
+                "aws-cloudtrail"
+              ]
+            },
+            "account": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[0-9]{12}$"
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-z]{2}(-[a-z0-9]+)+-\\d+$"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.@-]{0,127}$"
+            }
+          },
+          "required": [
+            "id",
+            "scope",
+            "input",
+            "kind",
+            "account",
+            "region"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/alias"
+            },
+            "scope": {
+              "$ref": "#/$defs/alias"
+            },
+            "realm": {
+              "$ref": "#/$defs/alias"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 20000,
+              "default": 2000
+            },
+            "stale_minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440,
+              "default": 15
+            },
+            "input": {
+              "const": "cli"
+            },
+            "kind": {
+              "enum": [
+                "aws-guardduty"
+              ]
+            },
+            "account": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[0-9]{12}$"
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-z]{2}(-[a-z0-9]+)+-\\d+$"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.@-]{0,127}$"
+            },
+            "detector": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{32}$"
+            }
+          },
+          "required": [
+            "id",
+            "scope",
+            "input",
+            "kind",
+            "account",
+            "region",
+            "detector"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/alias"
+            },
+            "scope": {
+              "$ref": "#/$defs/alias"
+            },
+            "realm": {
+              "$ref": "#/$defs/alias"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 20000,
+              "default": 2000
+            },
+            "stale_minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440,
+              "default": 15
+            },
+            "input": {
+              "const": "cli"
+            },
+            "kind": {
+              "enum": [
+                "gcp-audit"
+              ]
+            },
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$"
+            }
+          },
+          "required": [
+            "id",
+            "scope",
+            "input",
+            "kind",
+            "project"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/alias"
+            },
+            "scope": {
+              "$ref": "#/$defs/alias"
+            },
+            "realm": {
+              "$ref": "#/$defs/alias"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 20000,
+              "default": 2000
+            },
+            "stale_minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440,
+              "default": 15
+            },
+            "input": {
+              "const": "cli"
+            },
+            "kind": {
+              "enum": [
+                "azure-activity",
+                "azure-defender",
+                "entra-audit",
+                "entra-signins"
+              ]
+            },
+            "tenant": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            },
+            "subscription": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            }
+          },
+          "required": [
+            "id",
+            "scope",
+            "input",
+            "kind",
+            "tenant",
+            "subscription"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/alias"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "environment": {
+          "enum": [
+            "prod",
+            "staging",
+            "dev",
+            "unknown"
+          ]
+        },
+        "criticality": {
+          "enum": [
+            "critical",
+            "high",
+            "standard",
+            "low",
+            "unknown"
+          ]
+        },
+        "exposure": {
+          "enum": [
+            "internet",
+            "internal",
+            "isolated",
+            "unknown"
+          ]
+        },
+        "assets": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "required_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alias"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "expected_signin_cidrs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "workload_targets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "minItems": 1,
+            "maxItems": 512
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "$ref": "#/$defs/alias"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "environment": {
+          "enum": [
+            "prod",
+            "staging",
+            "dev",
+            "unknown"
+          ]
+        },
+        "criticality": {
+          "enum": [
+            "critical",
+            "high",
+            "standard",
+            "low",
+            "unknown"
+          ]
+        },
+        "exposure": {
+          "enum": [
+            "internet",
+            "internal",
+            "isolated",
+            "unknown"
+          ]
+        },
+        "alias": {
+          "$ref": "#/$defs/alias"
+        },
+        "deployment": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/alias"
+            },
+            "digests": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/digest"
+              },
+              "minItems": 1,
+              "maxItems": 64
+            }
+          },
+          "required": [
+            "source",
+            "digests"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "alias"
+      ],
+      "additionalProperties": false
+    },
+    "change": {
+      "type": "object",
+      "properties": {
+        "ticket": {
+          "$ref": "#/$defs/alias"
+        },
+        "source": {
+          "$ref": "#/$defs/alias"
+        },
+        "scope": {
+          "$ref": "#/$defs/alias"
+        },
+        "category": {
+          "enum": [
+            "credential_change",
+            "deployment",
+            "logging_change",
+            "mfa_change",
+            "network_change",
+            "pipeline_change",
+            "role_change"
+          ]
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "start": {
+          "$ref": "#/$defs/time"
+        },
+        "end": {
+          "$ref": "#/$defs/time"
+        },
+        "artifact": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "ticket",
+        "source",
+        "scope",
+        "category",
+        "actor",
+        "resource",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "category": {
+            "const": "deployment"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "artifact"
+        ]
+      }
+    }
+  }
+}

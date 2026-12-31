@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "monitor": "example-only",
+  "scopes": {
+    "aws-prod": {
+      "environment": "prod",
+      "owner": "platform-ops",
+      "required_sources": [
+        "aws-cloudtrail",
+        "aws-guardduty"
+      ]
+    },
+    "azure-prod": {
+      "environment": "prod",
+      "owner": "platform-ops",
+      "required_sources": [
+        "azure-activity",
+        "azure-defender",
+        "entra-signins",
+        "entra-audit"
+      ]
+    },
+    "gcp-prod": {
+      "environment": "prod",
+      "owner": "platform-ops",
+      "required_sources": [
+        "gcp-audit"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "aws-cloudtrail",
+      "kind": "aws-cloudtrail",
+      "scope": "aws-prod",
+      "input": "cli",
+      "account": "000000000000",
+      "region": "us-east-1",
+      "profile": "example-read-only"
+    },
+    {
+      "id": "aws-guardduty",
+      "kind": "aws-guardduty",
+      "scope": "aws-prod",
+      "input": "cli",
+      "account": "000000000000",
+      "region": "us-east-1",
+      "profile": "example-read-only",
+      "detector": "00000000000000000000000000000000"
+    },
+    {
+      "id": "azure-activity",
+      "kind": "azure-activity",
+      "scope": "azure-prod",
+      "input": "cli",
+      "subscription": "00000000-0000-4000-8000-000000000001",
+      "tenant": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "azure-defender",
+      "kind": "azure-defender",
+      "scope": "azure-prod",
+      "input": "cli",
+      "subscription": "00000000-0000-4000-8000-000000000001",
+      "tenant": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "id": "entra-signins",
+      "kind": "entra-signins",
+      "scope": "azure-prod",
+      "input": "cli",
+      "subscription": "00000000-0000-4000-8000-000000000001",
+      "tenant": "00000000-0000-4000-8000-000000000002",
+      "realm": "entra-objects"
+    },
+    {
+      "id": "entra-audit",
+      "kind": "entra-audit",
+      "scope": "azure-prod",
+      "input": "cli",
+      "subscription": "00000000-0000-4000-8000-000000000001",
+      "tenant": "00000000-0000-4000-8000-000000000002",
+      "realm": "entra-objects"
+    },
+    {
+      "id": "gcp-audit",
+      "kind": "gcp-audit",
+      "scope": "gcp-prod",
+      "input": "cli",
+      "project": "example-project-id"
+    }
+  ]
+}

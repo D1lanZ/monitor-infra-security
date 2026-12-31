@@ -1,0 +1,19 @@
+{
+  "source": "identity-risk",
+  "from": "2026-12-01T10:55:00Z",
+  "through": "2026-12-01T12:00:00Z",
+  "complete": true,
+  "records": [
+    {
+      "id": "identity-810",
+      "time": "2026-12-01T11:59:15Z",
+      "category": "account_compromise",
+      "actor": "subject-42",
+      "resource": "customer-console",
+      "outcome": "observed",
+      "confidence": "high",
+      "severity": "critical",
+      "session_ref": "sess-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

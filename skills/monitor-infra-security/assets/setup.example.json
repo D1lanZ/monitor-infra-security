@@ -1,0 +1,11 @@
+{
+  "infrastructure": [
+    "aws",
+    "azure",
+    "cicd"
+  ],
+  "interval_minutes": 15,
+  "alerts": {
+    "mode": "local"
+  }
+}

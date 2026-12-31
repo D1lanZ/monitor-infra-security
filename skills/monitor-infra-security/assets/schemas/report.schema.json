@@ -1,0 +1,1051 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Infrastructure security review from demo, run or status",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "monitor": {
+      "$ref": "#/$defs/alias"
+    },
+    "as_of": {
+      "$ref": "#/$defs/utc"
+    },
+    "demo": {
+      "type": "boolean"
+    },
+    "coverage_status": {
+      "enum": [
+        "incomplete",
+        "checked-configured-windows"
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "minItems": 0
+    },
+    "open_counts": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "review_counts": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "P1",
+          "P2",
+          "P3",
+          "P4"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "linked_signals": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "new_alert_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/uid"
+      },
+      "minItems": 0
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/case"
+          },
+          {
+            "required": [
+              "state"
+            ]
+          }
+        ]
+      },
+      "minItems": 0
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      },
+      "minItems": 0
+    },
+    "pending": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alert"
+      },
+      "minItems": 0
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workload"
+      },
+      "minItems": 0
+    },
+    "delivery_status": {
+      "type": "object",
+      "properties": {
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "receipts_retained": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "details": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "pending",
+        "receipts_retained",
+        "details"
+      ],
+      "additionalProperties": true
+    },
+    "health": {
+      "$ref": "#/$defs/health"
+    },
+    "kev": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "delivery": {
+      "enum": [
+        "local-only",
+        "authorized-intake"
+      ]
+    },
+    "external_actions": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "release": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "snapshot": {
+      "type": "boolean"
+    },
+    "alert_mode": {
+      "enum": [
+        "standard",
+        "proactive"
+      ]
+    },
+    "frontline": {
+      "$ref": "#/$defs/frontline"
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/boundary"
+      }
+    },
+    "session_response": {
+      "$ref": "#/$defs/response"
+    },
+    "watch_errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confirmed_deliveries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "queue_verified_after_actions": {
+      "type": "boolean"
+    },
+    "notification_passes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "route": {
+            "$ref": "#/$defs/alias"
+          },
+          "mode": {
+            "enum": [
+              "preview",
+              "send"
+            ]
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/uid"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "priority": {
+                  "enum": [
+                    "P1",
+                    "P2",
+                    "P3",
+                    "P4"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "status",
+                "priority"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "route",
+          "mode",
+          "fingerprint",
+          "items"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "response_history": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/response_event"
+      }
+    },
+    "earlier_responses": {
+      "type": "boolean"
+    },
+    "evaluated_source_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verified_source_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "version",
+    "monitor",
+    "as_of",
+    "demo",
+    "coverage_status",
+    "coverage",
+    "open_counts",
+    "review_counts",
+    "linked_signals",
+    "new_alert_ids",
+    "cases",
+    "observations",
+    "pending",
+    "inventory",
+    "delivery_status",
+    "health",
+    "kev",
+    "delivery",
+    "external_actions"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,62}$"
+    },
+    "uid": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[a-f0-9]{20}$"
+    },
+    "utc": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ$"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/alias"
+        },
+        "scope": {
+          "$ref": "#/$defs/alias"
+        },
+        "kind": {
+          "enum": [
+            "aws-asff",
+            "aws-cloudtrail",
+            "aws-guardduty",
+            "azure-activity",
+            "azure-defender",
+            "deployment-inventory",
+            "entra-audit",
+            "entra-signins",
+            "entra-workloads",
+            "gcp-audit",
+            "github-audit",
+            "k8s-audit",
+            "normalized"
+          ]
+        },
+        "input": {
+          "enum": [
+            "file",
+            "cli"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "checked",
+            "incomplete"
+          ]
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 0
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "scope",
+        "kind",
+        "input",
+        "rows",
+        "status",
+        "gaps",
+        "checkpoint"
+      ],
+      "additionalProperties": true
+    },
+    "case": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/alias"
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "observed",
+            "success",
+            "failed",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/uid"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "context": {
+          "type": "object",
+          "properties": {
+            "owner": {
+              "$ref": "#/$defs/alias"
+            },
+            "criticality": {
+              "enum": [
+                "critical",
+                "high",
+                "standard",
+                "low",
+                "unknown"
+              ]
+            },
+            "environment": {
+              "enum": [
+                "prod",
+                "staging",
+                "dev",
+                "unknown"
+              ]
+            },
+            "exposure": {
+              "enum": [
+                "internet",
+                "internal",
+                "isolated",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "owner",
+            "criticality",
+            "environment",
+            "exposure"
+          ],
+          "additionalProperties": true
+        },
+        "proofs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "first": {
+          "$ref": "#/$defs/utc"
+        },
+        "last": {
+          "$ref": "#/$defs/utc"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "immediate": {
+          "type": "boolean"
+        },
+        "advice": {
+          "type": "object",
+          "properties": {
+            "verify_now": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "proposed_containment": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "durable_fix": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "validation_and_rollback": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "potential_impact": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "alternative": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "verify_now",
+            "proposed_containment",
+            "durable_fix",
+            "validation_and_rollback"
+          ],
+          "additionalProperties": true
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "related_to": {
+          "$ref": "#/$defs/uid"
+        },
+        "related_cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uid"
+          },
+          "minItems": 0
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "session_match": {
+          "enum": [
+            "same-alias",
+            "different-alias",
+            "identity-only"
+          ]
+        }
+      },
+      "required": [
+        "priority",
+        "scope",
+        "asset",
+        "title",
+        "score",
+        "confidence",
+        "outcome",
+        "id",
+        "category",
+        "context",
+        "proofs",
+        "first",
+        "last",
+        "count",
+        "immediate",
+        "advice",
+        "weights"
+      ],
+      "additionalProperties": true
+    },
+    "alert": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/alias"
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "observed",
+            "success",
+            "failed",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/uid"
+        },
+        "case_id": {
+          "$ref": "#/$defs/uid"
+        },
+        "monitor": {
+          "$ref": "#/$defs/alias"
+        },
+        "queued_at": {
+          "$ref": "#/$defs/utc"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "owner": {
+          "$ref": "#/$defs/alias"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "session_match": {
+          "enum": [
+            "same-alias",
+            "different-alias",
+            "identity-only"
+          ]
+        }
+      },
+      "required": [
+        "priority",
+        "scope",
+        "asset",
+        "title",
+        "score",
+        "confidence",
+        "outcome",
+        "id",
+        "case_id",
+        "monitor",
+        "queued_at",
+        "reason",
+        "owner",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "$ref": "#/$defs/uid"
+        },
+        "time": {
+          "$ref": "#/$defs/utc"
+        },
+        "event": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "source": {
+          "$ref": "#/$defs/alias"
+        },
+        "outcome": {
+          "enum": [
+            "observed",
+            "success",
+            "failed",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "ref",
+        "time",
+        "event",
+        "source",
+        "outcome"
+      ],
+      "additionalProperties": true
+    },
+    "health": {
+      "type": "object",
+      "properties": {
+        "last_collection": {
+          "$ref": "#/$defs/utc"
+        },
+        "evaluated_at": {
+          "$ref": "#/$defs/utc"
+        },
+        "heartbeat_due_by": {
+          "$ref": "#/$defs/utc"
+        },
+        "status": {
+          "enum": [
+            "current",
+            "attention"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 0
+        },
+        "pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overdue": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "last_collection",
+        "evaluated_at",
+        "heartbeat_due_by",
+        "status",
+        "reasons",
+        "pending",
+        "overdue"
+      ],
+      "additionalProperties": true
+    },
+    "workload": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "scope": {
+          "$ref": "#/$defs/alias"
+        },
+        "source": {
+          "$ref": "#/$defs/alias"
+        },
+        "state": {
+          "enum": [
+            "aligned",
+            "stale",
+            "missing",
+            "regressed",
+            "conflict",
+            "untracked",
+            "drift"
+          ]
+        },
+        "time": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "asset",
+        "scope",
+        "source",
+        "state",
+        "time"
+      ],
+      "additionalProperties": true
+    },
+    "frontline": {
+      "type": "object",
+      "properties": {
+        "urgent_cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uid"
+          }
+        },
+        "review_before_delivery": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uid"
+          }
+        },
+        "waiting_or_in_flight": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uid"
+          }
+        },
+        "pending_review": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uid"
+          }
+        },
+        "unconfirmed_alerts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "earliest_receipt_due": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/utc"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receipt_due_in_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "next_expected_window": {
+          "$ref": "#/$defs/utc"
+        },
+        "scheduler_verified": {
+          "const": false
+        },
+        "next_action": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "urgent_cases",
+        "review_before_delivery",
+        "waiting_or_in_flight",
+        "pending_review",
+        "unconfirmed_alerts",
+        "earliest_receipt_due",
+        "receipt_due_in_seconds",
+        "next_expected_window",
+        "scheduler_verified",
+        "next_action"
+      ],
+      "additionalProperties": true
+    },
+    "boundary": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/alias"
+        },
+        "owner": {
+          "$ref": "#/$defs/alias"
+        },
+        "configured_sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "checked_sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_unverified": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alias"
+          }
+        },
+        "declared_assets": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deployment_baselines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "scope",
+        "owner",
+        "configured_sources",
+        "checked_sources",
+        "required_unverified",
+        "declared_assets",
+        "deployment_baselines",
+        "limits"
+      ],
+      "additionalProperties": true
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "off",
+            "skipped",
+            "unverified",
+            "evaluate"
+          ]
+        },
+        "holds_created": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "approval_ref": {
+                "$ref": "#/$defs/uid"
+              },
+              "status": {
+                "type": "string"
+              },
+              "application_enforcement_verified": {
+                "const": false
+              },
+              "expires_at": {
+                "$ref": "#/$defs/utc"
+              },
+              "notice": {
+                "$ref": "#/$defs/uid"
+              }
+            },
+            "required": [
+              "approval_ref",
+              "status"
+            ],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "holds_created"
+      ],
+      "additionalProperties": true
+    },
+    "response_event": {
+      "type": "object",
+      "properties": {
+        "approval_ref": {
+          "$ref": "#/$defs/uid"
+        },
+        "alert_id": {
+          "$ref": "#/$defs/uid"
+        },
+        "case_id": {
+          "$ref": "#/$defs/uid"
+        },
+        "event": {
+          "enum": [
+            "session_hold",
+            "session_release"
+          ]
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/utc"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/utc"
+        }
+      },
+      "required": [
+        "approval_ref",
+        "alert_id",
+        "case_id",
+        "event",
+        "recorded_at",
+        "expires_at"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "frontline"
+        ]
+      },
+      "then": {
+        "required": [
+          "frontline",
+          "boundaries",
+          "session_response",
+          "watch_errors",
+          "confirmed_deliveries",
+          "queue_verified_after_actions",
+          "notification_passes"
+        ]
+      }
+    }
+  ]
+}

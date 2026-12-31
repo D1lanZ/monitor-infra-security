@@ -1,0 +1,63 @@
+{
+  "source": "payment-log",
+  "from": "2026-12-01T10:55:00Z",
+  "through": "2026-12-01T12:00:00Z",
+  "complete": true,
+  "records": [
+    {
+      "id": "payment-101",
+      "time": "2026-12-01T11:46:00Z",
+      "category": "payment_submitted",
+      "actor": "staff-14",
+      "resource": "payment-engine",
+      "outcome": "success",
+      "confidence": "high",
+      "payment_ref": "batch-A-v3",
+      "beneficiary_ref": "revision-A6"
+    },
+    {
+      "id": "payment-102",
+      "time": "2026-12-01T11:47:00Z",
+      "category": "payment_approved",
+      "actor": "staff-14",
+      "resource": "payment-engine",
+      "outcome": "success",
+      "confidence": "high",
+      "payment_ref": "batch-A-v3",
+      "beneficiary_ref": "revision-A6"
+    },
+    {
+      "id": "payment-103",
+      "time": "2026-12-01T11:50:00Z",
+      "category": "payment_file_mismatch",
+      "actor": "service-08",
+      "resource": "payment-engine",
+      "outcome": "blocked",
+      "confidence": "high",
+      "payment_ref": "batch-B-v2",
+      "suspicious": true
+    },
+    {
+      "id": "payment-104",
+      "time": "2026-12-01T11:51:00Z",
+      "category": "payment_submitted",
+      "actor": "staff-15",
+      "resource": "payment-engine",
+      "outcome": "success",
+      "confidence": "high",
+      "payment_ref": "batch-C-v1",
+      "beneficiary_ref": "revision-Z3"
+    },
+    {
+      "id": "payment-105",
+      "time": "2026-12-01T11:52:00Z",
+      "category": "payment_approved",
+      "actor": "staff-16",
+      "resource": "payment-engine",
+      "outcome": "success",
+      "confidence": "high",
+      "payment_ref": "batch-C-v1",
+      "beneficiary_ref": "revision-Z3"
+    }
+  ]
+}

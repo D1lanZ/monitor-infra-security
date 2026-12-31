@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/D1lanZ/monitor-infra-security/security/advisories/new
+    about: Use the private form for security concerns. Keep sensitive details out of public issues.
+  - name: Set up your first monitor
+    url: https://github.com/D1lanZ/monitor-infra-security/blob/main/skills/monitor-infra-security/references/setup.md
+    about: Follow the guided setup, local practice, pilot and verification steps.

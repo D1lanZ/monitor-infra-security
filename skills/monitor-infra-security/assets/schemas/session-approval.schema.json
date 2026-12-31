@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private operator approval for one human application session",
+  "description": "The template starts with both attestations false. Only a verified operator may set them true. The runtime also validates timestamps, scope, realm, independent evidence, approval identity and replay protection.",
+  "type": "object",
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,62}$"
+    }
+  },
+  "properties": {
+    "action": {
+      "enum": [
+        "data_exfiltration",
+        "approval_bypass"
+      ]
+    },
+    "activity_source": {
+      "$ref": "#/$defs/alias"
+    },
+    "actor": {
+      "$ref": "#/$defs/alias"
+    },
+    "hold_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 300
+    },
+    "identity_source": {
+      "$ref": "#/$defs/alias"
+    },
+    "independent_feeds": {
+      "type": "boolean"
+    },
+    "integration_verified": {
+      "type": "boolean"
+    },
+    "monitor": {
+      "$ref": "#/$defs/alias"
+    },
+    "purpose": {
+      "const": "single-session-hold"
+    },
+    "realm": {
+      "$ref": "#/$defs/alias"
+    },
+    "resource": {
+      "$ref": "#/$defs/alias"
+    },
+    "scope": {
+      "$ref": "#/$defs/alias"
+    },
+    "session_class": {
+      "const": "standard-human"
+    },
+    "session_ref": {
+      "type": "string",
+      "pattern": "^sess-[a-f0-9]{32}$"
+    },
+    "ticket": {
+      "$ref": "#/$defs/alias"
+    },
+    "valid_from": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d[Tt ]\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?(?:[Zz]|[+-]\\d\\d:\\d\\d)$"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 4102444800
+        }
+      ]
+    },
+    "valid_until": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d[Tt ]\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?(?:[Zz]|[+-]\\d\\d:\\d\\d)$"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 4102444800
+        }
+      ]
+    },
+    "version": {
+      "const": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "action",
+    "activity_source",
+    "actor",
+    "hold_seconds",
+    "identity_source",
+    "independent_feeds",
+    "integration_verified",
+    "monitor",
+    "purpose",
+    "realm",
+    "resource",
+    "scope",
+    "session_class",
+    "session_ref",
+    "ticket",
+    "valid_from",
+    "valid_until",
+    "version"
+  ]
+}

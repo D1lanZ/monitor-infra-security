@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "monitor": "simulation",
+  "alert_mode": "proactive",
+  "interval_minutes": 5,
+  "scopes": {
+    "operations": {
+      "environment": "prod",
+      "owner": "security-ops",
+      "criticality": "high",
+      "required_sources": [
+        "identity-risk",
+        "application-audit",
+        "saas-policy"
+      ],
+      "assets": {
+        "customer-console": {
+          "alias": "support-console",
+          "owner": "service-ops",
+          "criticality": "critical",
+          "sensitive": true
+        },
+        "documents": {
+          "alias": "documents",
+          "owner": "collaboration-ops",
+          "criticality": "critical",
+          "sensitive": true
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "identity-risk",
+      "kind": "normalized",
+      "input": "file",
+      "scope": "operations",
+      "realm": "workforce",
+      "path": "identity-risk.json"
+    },
+    {
+      "id": "application-audit",
+      "kind": "normalized",
+      "input": "file",
+      "scope": "operations",
+      "realm": "workforce",
+      "path": "application-audit.json"
+    },
+    {
+      "id": "saas-policy",
+      "kind": "normalized",
+      "input": "file",
+      "scope": "operations",
+      "realm": "workforce",
+      "path": "saas-policy.json"
+    }
+  ]
+}

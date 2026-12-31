@@ -1,0 +1,7 @@
+{
+  "source": "release", "from": "2026-12-01T11:00:00Z", "through": "2026-12-01T11:59:00Z", "complete": true,
+  "records": [
+    {"id":"sample-release-1","time":"2026-12-01T11:25:00Z","category":"deployment","actor":"build-service","resource":"web-service","outcome":"success","artifact":"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+    {"id":"sample-release-2","time":"2026-12-01T11:31:00Z","category":"deployment","actor":"build-service","resource":"web-service","outcome":"success","artifact":"sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"}
+  ]
+}

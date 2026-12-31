@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized security event export",
+  "type": "object",
+  "properties": {
+    "source": {
+      "$ref": "#/$defs/alias"
+    },
+    "from": {
+      "$ref": "#/$defs/time"
+    },
+    "through": {
+      "$ref": "#/$defs/time"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "source",
+    "from",
+    "through",
+    "complete",
+    "records"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,62}$"
+    },
+    "digest": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "time": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^\\d{4}-\\d\\d-\\d\\d[Tt ]\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{1,9})?(?:[Zz]|[+-]\\d\\d:\\d\\d)$"
+        },
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 4102444800
+        }
+      ]
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "category": {
+          "enum": [
+            "account_compromise",
+            "approval_bypass",
+            "artifact_mismatch",
+            "backup_risk",
+            "cost_anomaly",
+            "credential_change",
+            "data_exfiltration",
+            "deployment",
+            "destructive_activity",
+            "emergency_access",
+            "finding",
+            "logging_change",
+            "logging_disabled",
+            "malware",
+            "mfa_change",
+            "network_change",
+            "other",
+            "payee_change",
+            "payment_approved",
+            "payment_file_mismatch",
+            "payment_released",
+            "payment_submitted",
+            "pipeline_change",
+            "policy_denial",
+            "public_exposure",
+            "ransomware",
+            "repository_change",
+            "repository_safeguard",
+            "restricted_export",
+            "risky_signin",
+            "role_change",
+            "root_activity",
+            "secret_access",
+            "signin",
+            "suspicious_activity",
+            "unapproved_consent",
+            "unapproved_forwarding",
+            "unusual_transfer",
+            "vulnerability",
+            "workload_access"
+          ]
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "outcome": {
+          "enum": [
+            "observed",
+            "success",
+            "failed",
+            "blocked",
+            "unknown"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "actor": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resource": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "artifact": {
+          "$ref": "#/$defs/digest"
+        },
+        "auth_reason": {
+          "enum": [
+            "credential",
+            "policy",
+            "challenge",
+            "other",
+            "mfa-incomplete"
+          ]
+        },
+        "cve": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "^CVE-[0-9]{4}-[0-9]{4,10}$"
+        },
+        "affected": {
+          "type": "boolean"
+        },
+        "severity": {
+          "enum": [
+            "informational",
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "closed"
+          ]
+        },
+        "session_ref": {
+          "$ref": "#/$defs/alias"
+        },
+        "payment_ref": {
+          "$ref": "#/$defs/alias"
+        },
+        "beneficiary_ref": {
+          "$ref": "#/$defs/alias"
+        },
+        "suspicious": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "time"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "signin",
+                  "risky_signin"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "outcome"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "category": {
+                "enum": [
+                  "finding"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "severity"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

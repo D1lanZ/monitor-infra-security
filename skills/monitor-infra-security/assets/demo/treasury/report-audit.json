@@ -1,0 +1,18 @@
+{
+  "source": "report-audit",
+  "from": "2026-12-01T10:55:00Z",
+  "through": "2026-12-01T12:00:00Z",
+  "complete": true,
+  "records": [
+    {
+      "id": "access-106",
+      "time": "2026-12-01T11:56:00Z",
+      "category": "restricted_export",
+      "actor": "staff-18",
+      "resource": "reporting",
+      "outcome": "blocked",
+      "confidence": "high",
+      "suspicious": true
+    }
+  ]
+}

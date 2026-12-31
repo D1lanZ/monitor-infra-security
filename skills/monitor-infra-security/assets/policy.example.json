@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "monitor": "ops-review",
+  "interval_minutes": 5,
+  "initial_minutes": 60,
+  "overlap_minutes": 30,
+  "max_catchup_minutes": 1440,
+  "stale_minutes": 15,
+  "remind_minutes": 60,
+  "limit": 2000,
+  "scopes": {
+    "production": {
+      "owner": "service-ops",
+      "environment": "prod",
+      "criticality": "high",
+      "required_sources": ["security-feed", "releases"],
+      "assets": {
+        "service-17": {"alias": "checkout", "exposure": "internet", "sensitive": true, "owner": "payments-ops"}
+      }
+    }
+  },
+  "sources": [
+    {"id": "security-feed", "kind": "normalized", "input": "file", "path": "exports/security.json", "scope": "production"},
+    {"id": "releases", "kind": "normalized", "input": "file", "path": "exports/releases.json", "scope": "production"}
+  ],
+  "changes": []
+}

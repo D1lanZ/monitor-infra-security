@@ -1,0 +1,6 @@
+{
+  "source": "identity", "from": "2026-12-01T11:00:00Z", "through": "2026-12-01T11:59:30Z", "complete": true,
+  "records": [
+    {"id":"sample-risk-1","createdDateTime":"2026-12-01T11:48:15Z","userId":"subject-42","appId":"auth-app","ipAddress":"203.0.113.7","status":{"errorCode":0},"riskState":"atRisk","riskLevelAggregated":"high","riskLevelDuringSignIn":"high"}
+  ]
+}

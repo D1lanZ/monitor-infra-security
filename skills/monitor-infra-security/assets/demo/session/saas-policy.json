@@ -1,0 +1,28 @@
+{
+  "source": "saas-policy",
+  "from": "2026-12-01T10:55:00Z",
+  "through": "2026-12-01T12:00:00Z",
+  "complete": true,
+  "records": [
+    {
+      "id": "service-813",
+      "time": "2026-12-01T11:49:05Z",
+      "category": "unapproved_consent",
+      "actor": "subject-12",
+      "resource": "documents",
+      "outcome": "blocked",
+      "confidence": "high",
+      "suspicious": true
+    },
+    {
+      "id": "service-814",
+      "time": "2026-12-01T11:49:22Z",
+      "category": "unapproved_forwarding",
+      "actor": "subject-29",
+      "resource": "documents",
+      "outcome": "success",
+      "confidence": "high",
+      "suspicious": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "source": "data-watch", "from": "2026-12-01T11:00:00Z", "through": "2026-12-01T12:00:00Z", "complete": true,
+  "records": [
+    {"id":"sample-read-2","time":"2026-12-01T11:54:12Z","actor":"subject-42","resource":"payments-store","category":"unusual_transfer","outcome":"success","confidence":"high"}
+  ]
+}

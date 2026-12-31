@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guided infrastructure monitoring preferences",
+  "description": "Keep credentials, personal names, addresses and endpoints out of this file. The runner also checks source dependencies before saving.",
+  "type": "object",
+  "properties": {
+    "infrastructure": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "aws",
+          "azure",
+          "entra",
+          "gcp",
+          "kubernetes",
+          "cicd",
+          "endpoints",
+          "network",
+          "other",
+          "github",
+          "apps",
+          "treasury"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "interval_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440,
+      "default": 5
+    },
+    "alerts": {
+      "oneOf": [
+        {
+          "const": "local"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "local"
+            }
+          },
+          "required": [
+            "mode"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "slack",
+                "teams",
+                "pagerduty",
+                "ticket",
+                "host",
+                "https"
+              ]
+            },
+            "destination": {
+              "$ref": "#/$defs/alias"
+            }
+          },
+          "required": [
+            "mode",
+            "destination"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "monitor": {
+      "$ref": "#/$defs/alias"
+    },
+    "owner": {
+      "$ref": "#/$defs/alias"
+    },
+    "environment": {
+      "enum": [
+        "prod",
+        "staging",
+        "dev",
+        "unknown"
+      ]
+    },
+    "extra_feeds": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "aws-guardduty",
+          "aws-asff",
+          "azure-defender",
+          "entra-workloads"
+        ]
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "direct": {
+      "type": "object",
+      "properties": {
+        "aws-cloudtrail": {
+          "type": "object",
+          "properties": {
+            "account": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[0-9]{12}$"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.@-]{0,127}$"
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-z]{2}(-[a-z0-9]+)+-\\d+$"
+            }
+          },
+          "required": [
+            "account",
+            "region"
+          ],
+          "additionalProperties": false
+        },
+        "aws-guardduty": {
+          "type": "object",
+          "properties": {
+            "account": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[0-9]{12}$"
+            },
+            "detector": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{32}$"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.@-]{0,127}$"
+            },
+            "region": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-z]{2}(-[a-z0-9]+)+-\\d+$"
+            }
+          },
+          "required": [
+            "account",
+            "detector",
+            "region"
+          ],
+          "additionalProperties": false
+        },
+        "gcp-audit": {
+          "type": "object",
+          "properties": {
+            "project": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-z][a-z0-9-]{4,28}[a-z0-9]$"
+            }
+          },
+          "required": [
+            "project"
+          ],
+          "additionalProperties": false
+        },
+        "azure-activity": {
+          "type": "object",
+          "properties": {
+            "subscription": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            },
+            "tenant": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            }
+          },
+          "required": [
+            "subscription",
+            "tenant"
+          ],
+          "additionalProperties": false
+        },
+        "azure-defender": {
+          "type": "object",
+          "properties": {
+            "subscription": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            },
+            "tenant": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            }
+          },
+          "required": [
+            "subscription",
+            "tenant"
+          ],
+          "additionalProperties": false
+        },
+        "entra-audit": {
+          "type": "object",
+          "properties": {
+            "subscription": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            },
+            "tenant": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            }
+          },
+          "required": [
+            "subscription",
+            "tenant"
+          ],
+          "additionalProperties": false
+        },
+        "entra-signins": {
+          "type": "object",
+          "properties": {
+            "subscription": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            },
+            "tenant": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096,
+              "pattern": "^[a-fA-F0-9]{8}-(?:[a-fA-F0-9]{4}-){3}[a-fA-F0-9]{12}$"
+            }
+          },
+          "required": [
+            "subscription",
+            "tenant"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "infrastructure",
+    "interval_minutes",
+    "alerts"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "alias": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 63,
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,62}$"
+    }
+  }
+}

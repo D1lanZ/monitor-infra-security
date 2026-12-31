@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "purpose": "single-session-hold",
+  "monitor": "simulation",
+  "scope": "operations",
+  "realm": "workforce",
+  "resource": "customer-console",
+  "actor": "subject-42",
+  "session_class": "standard-human",
+  "session_ref": "sess-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "action": "data_exfiltration",
+  "identity_source": "identity-risk",
+  "activity_source": "application-audit",
+  "valid_from": "2026-12-01T11:55:00Z",
+  "valid_until": "2026-12-01T12:15:00Z",
+  "hold_seconds": 120,
+  "ticket": "APPROVAL-381",
+  "independent_feeds": false,
+  "integration_verified": false
+}

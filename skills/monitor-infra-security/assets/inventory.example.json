@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "monitor": "workload-review",
+  "interval_minutes": 5,
+  "stale_minutes": 15,
+  "delivery_sla_minutes": 10,
+  "thresholds": {
+    "failed_signins": 5,
+    "distinct_identities": 5,
+    "failure_window_minutes": 10,
+    "sequence_minutes": 30
+  },
+  "scopes": {
+    "storefront": {
+      "owner": "service-ops",
+      "environment": "prod",
+      "criticality": "high",
+      "exposure": "internal",
+      "required_sources": [
+        "running",
+        "identity"
+      ],
+      "assets": {
+        "store/api": {
+          "alias": "checkout-api",
+          "owner": "release-ops",
+          "exposure": "internet",
+          "deployment": {
+            "source": "running",
+            "digests": [
+              "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ]
+          }
+        },
+        "store/worker": {
+          "alias": "billing-worker",
+          "owner": "payments-ops",
+          "sensitive": true,
+          "deployment": {
+            "source": "running",
+            "digests": [
+              "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            ]
+          }
+        },
+        "store/cache": {
+          "alias": "session-cache",
+          "owner": "identity-ops",
+          "deployment": {
+            "source": "running",
+            "digests": [
+              "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            ]
+          }
+        },
+        "store/admin": {
+          "alias": "admin-console",
+          "owner": "identity-ops",
+          "criticality": "critical"
+        }
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "running",
+      "scope": "storefront",
+      "kind": "deployment-inventory",
+      "input": "file",
+      "path": "exports/running.json"
+    },
+    {
+      "id": "identity",
+      "scope": "storefront",
+      "kind": "normalized",
+      "input": "file",
+      "path": "exports/identity.json"
+    }
+  ],
+  "changes": []
+}

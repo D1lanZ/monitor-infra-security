@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "monitor": "ops-review",
+  "route": "on-call",
+  "purpose": "non-email-incident-intake",
+  "endpoint": "https://incidents.example.invalid/v1/alerts",
+  "scopes": ["production", "monitor"]
+}
